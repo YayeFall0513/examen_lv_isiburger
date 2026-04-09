@@ -1,0 +1,27 @@
+name: CI ISI BURGER
+
+on:
+  push:
+    branches: [ "mbaye_yayendombour_burger" ] 
+
+jobs:
+  build-docker:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.2'
+    
+    - name: Install Laravel Dependencies
+      run: |
+        composer install --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+
+    - name: Build Docker image
+      run: |
+        docker build -t isiburger-app:latest .
+        docker images # Pour prouver dans les logs que l'image existe
